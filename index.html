@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Log Incident Formatter</title>
+<meta name="description" content="Paste a raw production log and generate a clean incident description. All parsing happens locally in your browser." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<main class="page">
+
+  <!-- HERO -->
+  <div class="hero-grid">
+    <section class="card card--hero">
+      <span class="eyebrow">NOC &middot; INCIDENT TOOL</span>
+      <h1 class="hero-title">Paste the log,<br />ship the ticket.</h1>
+      <p class="hero-sub">Extracts the exception hash, code, class, method, message and Coralogix link from your raw log, flags anything it couldn't parse, and generates a ready-to-paste incident description — entirely in your browser.</p>
+    </section>
+
+    <section class="card card--legend" aria-label="Fields extracted">
+      <span class="eyebrow eyebrow--muted">Fields extracted</span>
+      <ul class="legend-list">
+        <li>ExceptionStackTraceHash</li>
+        <li>Code &middot; CreateDate</li>
+        <li>Action &middot; ClassName &middot; MethodName</li>
+        <li>Application</li>
+        <li>Message</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- WORK AREA -->
+  <div class="panes">
+
+    <!-- INPUT -->
+    <section class="pane" aria-labelledby="input-heading">
+      <div class="pane__tab">
+        <span class="pane__index">01</span>
+        <h2 id="input-heading" class="pane__title">Raw log</h2>
+      </div>
+
+      <div class="pane__body">
+        <div class="field">
+          <label for="log-input">Paste raw log</label>
+          <textarea
+            id="log-input"
+            rows="15"
+            placeholder="Paste the raw log block here — full JSON isn't required, plain FieldName:value lines work too."
+            autocomplete="off"
+            spellcheck="false"
+          ></textarea>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="count-input">Number of occurrences</label>
+            <input
+              id="count-input"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              placeholder="e.g. 126"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="field">
+            <label for="period-input">Time period</label>
+            <input
+              id="period-input"
+              list="period-suggestions"
+              type="text"
+              placeholder="e.g. last 2 days"
+              autocomplete="off"
+            />
+            <datalist id="period-suggestions">
+              <option value="last 24 hours"></option>
+              <option value="last 2 days"></option>
+              <option value="last 7 days"></option>
+            </datalist>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="coralogix-input">Coralogix link</label>
+          <input
+            id="coralogix-input"
+            type="text"
+            placeholder="e.g. https://sazka.coralogix.com/#/query-new/logs?..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="button-row">
+          <button id="generate-btn" class="btn btn--primary" type="button">Generate Description</button>
+          <button id="clear-btn" class="btn btn--ghost" type="button">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUTPUT -->
+    <section class="pane" aria-labelledby="output-heading">
+      <div class="pane__tab">
+        <span class="pane__index">02</span>
+        <h2 id="output-heading" class="pane__title">Description</h2>
+      </div>
+
+      <div class="pane__body">
+        <div id="status-strip" class="status-strip" aria-live="polite"></div>
+
+        <div id="warning-banner" class="warning-banner" role="alert" hidden>
+          <span id="warning-text"></span>
+        </div>
+
+        <div id="result-panel" class="result-panel" hidden>
+          <div id="output-area" class="output-area" aria-label="Generated incident description"></div>
+
+          <div class="button-row">
+            <button id="copy-btn" class="btn btn--primary" type="button">Copy Result</button>
+            <span id="copy-toast" class="copy-toast" role="status" hidden>Copied successfully</span>
+          </div>
+        </div>
+
+        <p id="empty-hint" class="empty-hint">Run the check to see the extracted fields and the generated description.</p>
+      </div>
+    </section>
+
+  </div>
+
+</main>
+
+<footer class="app-footer">
+  <p>Parsing runs locally in this tab only. No log data is transmitted, stored, or logged anywhere.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
